@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Calculus Learning Hub</title>
+<style>
+  /* Minimalist classy palette (charcoal, soft beige, muted gold) */
+  :root{
+    --bg:#f7f5f0;
+    --char:#1f1f1f;
+    --card:#ffffff;
+    --gold:#c9a86a;
+    --muted:#6b6b6b;
+    --accent:#3b82f6;
+    --radius:12px;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    font-family: "Segoe UI", Roboto, Arial, sans-serif;
+    background:var(--bg);
+    color:var(--char);
+    min-height:100vh;
+    display:flex;
+  }
+
+  /* Sidebar */
+  .sidebar{
+    width:240px;
+    background:var(--char);
+    color:white;
+    padding:20px 16px;
+    height:100vh;
+    position:fixed;
+    left:0; top:0; bottom:0;
+    box-shadow: 4px 0 18px rgba(0,0,0,0.12);
+  }
+  .brand{
+    text-align:center;
+    margin-bottom:18px;
+  }
+  .brand h2{margin:0;color:var(--gold);letter-spacing:1px}
+  .nav-btn{
+    width:100%;
+    display:block;
+    padding:10px 12px;
+    margin:8px 0;
+    background:transparent;
+    color:white;
+    border:1px solid rgba(255,255,255,0.04);
+    border-radius:10px;
+    text-align:left;
+    cursor:pointer;
+    font-weight:600;
+    transition:background .18s ease, color .18s ease, transform .08s ease;
+  }
+  .nav-btn:hover{background:rgba(255,255,255,0.04); transform:translateY(-1px)}
+  .nav-btn.active{background:var(--gold);color:var(--char)}
+
+  /* Main area */
+  .main{
+    margin-left:260px;
+    padding:28px;
+    flex:1;
+  }
+  .card{
+    background:var(--card);
+    border-radius:var(--radius);
+    box-shadow:0 8px 30px rgba(31,41,55,0.06);
+    padding:22px;
+    margin-bottom:18px;
+    transition:transform .18s ease;
+  }
+  .card h1{margin:0 0 8px 0;color:var(--gold)}
+  .muted{color:var(--muted)}
+  .formula{
+    background:linear-gradient(90deg, rgba(2,6,23,0.02), rgba(2,6,23,0.01));
+    padding:10px;border-radius:10px;margin:10px 0;font-family:ui-monospace,monospace;
+  }
+  .steps{margin-top:8px}
+  .step{
+    background:rgba(59,130,246,0.04);
+    padding:10px;border-radius:8px;margin-bottom:8px;
+  }
+  .final{
+    display:inline-block;background:var(--gold);color:#111;padding:8px 12px;border-radius:8px;margin-top:10px;font-weight:700;
+  }
+
+  /* Quiz styles */
+  .quiz-row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:8px}
+  .qa-input{padding:10px;border-radius:8px;border:1px solid #e6e6e9;min-width:260px}
+  .btn{background:var(--gold);border:none;color:#111;padding:10px 14px;border-radius:10px;cursor:pointer;font-weight:700}
+  .btn.ghost{background:transparent;border:1px solid rgba(0,0,0,0.06)}
+  .result-box{background:#faf7ef;padding:12px;border-left:4px solid var(--gold);border-radius:8px;margin-top:12px}
+
+  /* hide sections */
+  .hidden{display:none}
+
+  /* small screens */
+  @media (max-width:900px){
+    .sidebar{position:relative;width:100%;height:auto;display:flex;overflow-x:auto;padding:12px}
+    .main{margin-left:0;padding:16px}
+  }
+</style>
+</head>
+<body>
+  <aside class="sidebar" aria-label="Navigation">
+    <div class="brand">
+      <h2>CALCULUS</h2>
+      <div class="muted" style="font-size:12px;margin-top:6px">Learning Hub</div>
+    </div>
+
+    <button class="nav-btn active" data-target="home">Home</button>
+    <button class="nav-btn" data-target="derivative">Derivative</button>
+    <button class="nav-btn" data-target="product">Product Rule</button>
+    <button class="nav-btn" data-target="quotient">Quotient Rule</button>
+    <button class="nav-btn" data-target="chain">Chain Rule</button>
+    <button class="nav-btn" data-target="minmax">Max / Min</button>
+    <button class="nav-btn" data-target="quiz">Quiz</button>
+  </aside>
+
+  <main class="main">
+    <!-- HOME -->
+    <section id="home" class="card">
+      <h1>Welcome</h1>
+      <p class="muted">This hub gives clear, guided lessons on basic derivative rules. Click any topic on the left to open a focused lesson — the rest stay hidden to avoid clutter.</p>
+
+      <div style="display:flex;gap:14px;margin-top:16px;flex-wrap:wrap">
+        <div style="flex:1;min-width:240px" class="card" aria-hidden="false">
+          <h3 style="margin:0">Study Tip</h3>
+          <p class="muted" style="margin-top:8px">Always label inner and outer functions when using the chain rule — write them down. Rewriting an expression more simply before differentiating reduces mistakes.</p>
+        </div>
+
+        <div style="flex:1;min-width:240px" class="card">
+          <h3 style="margin:0">Quick Examples</h3>
+          <ul class="muted" style="margin-top:8px">
+            <li>Power rule: d/dx xⁿ = n xⁿ⁻¹</li>
+            <li>Product rule: (fg)' = f'g + fg'</li>
+            <li>Quotient rule: (f/g)' = (g f' − f g')/g²</li>
+          </ul>
+        </div>
+      </div>
+
+      <div style="margin-top:16px" class="muted">
+        Ready to practice? Open <strong>Quiz</strong> from the dashboard to test yourself — answers are shown after submission.
+      </div>
+    </section>
+
+    <!-- DERIVATIVE -->
+    <section id="derivative" class="card hidden" aria-hidden="true">
+      <h1>Derivative — Definition & Example</h1>
+      <p><strong>Definition (clear):</strong> The derivative of a function at a point tells how quickly the function's value changes at that point. It's the slope of the tangent line to the curve there.</p>
+
+      <div class="formula"><strong>Definition (limit):</strong> f'(x) = lim<sub>h→0</sub> [f(x+h) − f(x)] / h</div>
+
+      <h3>Example (guided)</h3>
+      <p><strong>Problem:</strong> Find the derivative of <em>f(x) = 3x² + 4x + 7</em>.</p>
+
+      <div class="steps" aria-hidden="false">
+        <div class="step"><strong>Step 1 — Rewrite clearly:</strong> f(x) = 3x² + 4x + 7.</div>
+        <div class="step"><strong>Step 2 — Identify rule:</strong> Each term is a power of x (polynomial) → use the power rule term-by-term.</div>
+        <div class="step"><strong>Step 3 — Differentiate term 1:</strong> d/dx[3x²] = 3 · d/dx[x²] = 3 · (2x) = 6x.</div>
+        <div class="step"><strong>Step 4 — Differentiate term 2:</strong> d/dx[4x] = 4 (since d/dx[x] = 1).</div>
+        <div class="step"><strong>Step 5 — Differentiate term 3:</strong> d/dx[7] = 0 (constant).</div>
+        <div class="step"><strong>Step 6 — Combine results:</strong> f'(x) = 6x + 4 + 0.</div>
+        <div class="step"><strong>Step 7 — Final tidy:</strong> f'(x) = 6x + 4.</div>
+      </div>
+
+      <div class="final" aria-hidden="false">Final Answer: 6x + 4</div>
+    </section>
+
+    <!-- PRODUCT RULE -->
+    <section id="product" class="card hidden" aria-hidden="true">
+      <h1>Product Rule — Definition & Example</h1>
+      <p><strong>Definition (clear):</strong> When a function is the product of two functions, both parts can change; the product rule gives the derivative by differentiating each part one at a time and combining results.</p>
+
+      <div class="formula">(fg)' = f'(x)·g(x) + f(x)·g'(x)</div>
+
+      <h3>Example (guided)</h3>
+      <p><strong>Problem:</strong> h(x) = (x²)·(3x + 2)</p>
+
+      <div class="steps">
+        <div class="step"><strong>Step 1 — Label parts:</strong> Let f(x) = x² and g(x) = 3x + 2.</div>
+        <div class="step"><strong>Step 2 — Differentiate each:</strong> f'(x) = 2x; g'(x) = 3.</div>
+        <div class="step"><strong>Step 3 — Apply product rule:</strong> h'(x) = f'(x)·g(x) + f(x)·g'(x).</div>
+        <div class="step"><strong>Step 4 — Substitute:</strong> h'(x) = (2x)(3x + 2) + (x²)(3).</div>
+        <div class="step"><strong>Step 5 — Expand (optional):</strong> (2x)(3x + 2) = 6x² + 4x; (x²)(3) = 3x².</div>
+        <div class="step"><strong>Step 6 — Combine like terms:</strong> 6x² + 4x + 3x² = 9x² + 4x.</div>
+        <div class="step"><strong>Step 7 — Final tidy:</strong> h'(x) = 9x² + 4x.</div>
+      </div>
+
+      <div class="final">Final Answer: 9x² + 4x</div>
+    </section>
+
+    <!-- QUOTIENT RULE -->
+    <section id="quotient" class="card hidden" aria-hidden="true">
+      <h1>Quotient Rule — Definition & Example</h1>
+      <p><strong>Definition (clear):</strong> For a ratio f(x)/g(x), the quotient rule computes the derivative by combining derivatives of numerator and denominator in a specific way to account for both changing parts.</p>
+
+      <div class="formula">(f/g)' = ( g·f' − f·g' ) / g²</div>
+
+      <h3>Example (guided)</h3>
+      <p><strong>Problem:</strong> y = (x² + 1) / (x + 3)</p>
+
+      <div class="steps">
+        <div class="step"><strong>Step 1 — Label parts:</strong> f(x) = x² + 1 (numerator), g(x) = x + 3 (denominator).</div>
+        <div class="step"><strong>Step 2 — Differentiate each:</strong> f'(x) = 2x; g'(x) = 1.</div>
+        <div class="step"><strong>Step 3 — Apply quotient rule:</strong> y' = (g·f' − f·g') / g².</div>
+        <div class="step"><strong>Step 4 — Substitute:</strong> y' = ((x+3)(2x) − (x²+1)(1)) / (x+3)².</div>
+        <div class="step"><strong>Step 5 — Simplify numerator:</strong> (2x² + 6x) − (x² + 1) = (x² + 6x − 1).</div>
+        <div class="step"><strong>Step 6 — Final tidy:</strong> y' = (x² + 6x − 1) / (x + 3)².</div>
+      </div>
+
+      <div class="final">Final Answer: (x² + 6x − 1) / (x + 3)²</div>
+    </section>
+
+    <!-- CHAIN RULE -->
+    <section id="chain" class="card hidden" aria-hidden="true">
+      <h1>Chain Rule — Definition & Example</h1>
+      <p><strong>Definition (clear):</strong> The chain rule differentiates composite functions by differentiating the outer function evaluated at the inner function, then multiplying by the derivative of the inner function.</p>
+
+      <div class="formula">d/dx[f(g(x))] = f'(g(x)) · g'(x)</div>
+
+      <h3>Example (guided)</h3>
+      <p><strong>Problem:</strong> y = (2x³ + 4x + 3)³</p>
+
+      <div class="steps">
+        <div class="step"><strong>Step 1 — Identify inner & outer:</strong> inner g(x) = 2x³ + 4x + 3; outer f(u) = u³.</div>
+        <div class="step"><strong>Step 2 — Differentiate outer w.r.t u:</strong> f'(u) = 3u².</div>
+        <div class="step"><strong>Step 3 — Differentiate inner:</strong> g'(x) = 6x² + 4.</div>
+        <div class="step"><strong>Step 4 — Apply chain rule:</strong> y' = f'(g(x)) · g'(x) = 3( g(x) )² · (6x² + 4).</div>
+        <div class="step"><strong>Step 5 — Substitute g(x):</strong> y' = 3(2x³ + 4x + 3)² · (6x² + 4).</div>
+        <div class="step"><strong>Step 6 — Factor (optional):</strong> You can factor common numbers if needed; current form is clear.</div>
+        <div class="step"><strong>Step 7 — Final tidy:</strong> y' = 3(2x³ + 4x + 3)²(6x² + 4).</div>
+      </div>
+
+      <div class="final">Final Answer: 3(2x³ + 4x + 3)²(6x² + 4)</div>
+    </section>
+
+    <!-- MAX/MIN -->
+    <section id="minmax" class="card hidden" aria-hidden="true">
+      <h1>Maximum & Minimum — Definition & Example</h1>
+      <p><strong>Definition (clear):</strong> Maxima (peaks) and minima (valleys) are points where a function reaches local highest or lowest values. They usually occur at critical points where f'(x)=0 or f'(x) is undefined.</p>
+
+      <h3>Example (guided)</h3>
+      <p><strong>Problem:</strong> f(x) = x⁴ − 4x²</p>
+
+      <div class="steps">
+        <div class="step"><strong>Step 1 — Differentiate:</strong> f'(x) = 4x³ − 8x = 4x(x² − 2).</div>
+        <div class="step"><strong>Step 2 — Solve f'(x) = 0:</strong> 4x(x² − 2) = 0 → x = 0 or x = ±√2.</div>
+        <div class="step"><strong>Step 3 — Second derivative:</strong> f''(x) = 12x² − 8.</div>
+        <div class="step"><strong>Step 4 — Test x = 0:</strong> f''(0) = −8 → negative → local maximum at x = 0.</div>
+        <div class="step"><strong>Step 5 — Test x = ±√2:</strong> f''(±√2) = 12(2) − 8 = 16 → positive → local minima at x = ±√2.</div>
+        <div class="step"><strong>Step 6 — Final tidy:</strong> local max at x = 0; local mins at x = ±√2.</div>
+      </div>
+
+      <div class="final">Final Answer: max at x = 0; mins at x = ±√2</div>
+    </section>
+
+    <!-- QUIZ -->
+    <section id="quiz" class="card hidden" aria-hidden="true">
+      <h1>Quick Quiz — 6 Questions</h1>
+      <p class="muted">Answer the short questions below. When you submit, you'll see which are correct and the correct answers.</p>
+
+      <div style="margin-top:12px">
+        <div style="margin-bottom:10px">
+          <strong>Q1.</strong> What is the derivative of <em>x³</em>?
+          <input id="a1" class="qa-input">
+        </div>
+
+        <div style="margin-bottom:10px">
+          <strong>Q2.</strong> What is f'(x) if f(x) = 3x² + 4x + 7?
+          <input id="a2" class="qa-input">
+        </div>
+
+        <div style="margin-bottom:10px">
+          <strong>Q3.</strong> Use the product rule: If h(x) = (x²)(3x+2), what is h'(x)? (final simplified form)
+          <input id="a3" class="qa-input">
+        </div>
+
+        <div style="margin-bottom:10px">
+          <strong>Q4.</strong> Use the quotient rule: y = (x² + 1)/(x + 3). What is y' ? (final simplified form)
+          <input id="a4" class="qa-input">
+        </div>
+
+        <div style="margin-bottom:10px">
+          <strong>Q5.</strong> Use the chain rule: y = (2x³ + 4x + 3)³. What is y' ?
+          <input id="a5" class="qa-input">
+        </div>
+
+        <div style="margin-bottom:10px">
+          <strong>Q6.</strong> For f(x) = x⁴ − 4x², list critical points and classify them (max or min).
+          <input id="a6" class="qa-input">
+        </div>
+
+        <div class="quiz-row">
+          <button class="btn" onclick="gradeQuiz()">Submit Answers</button>
+          <button class="btn ghost" onclick="clearQuiz()">Reset</button>
+        </div>
+
+        <div id="quizResults" class="result-box hidden" aria-live="polite"></div>
+      </div>
+    </section>
+
+  </main>
+
+<script>
+/* --- Navigation: show only selected section --- */
+const navButtons = document.querySelectorAll('.nav-btn');
+navButtons.forEach(btn => {
+  btn.addEventListener('click', () => {
+    navButtons.forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    showSection(btn.dataset.target);
+  });
+});
+function showSection(id){
+  // hide all sections
+  document.querySelectorAll('main .card, main section.card').forEach(sec => sec.classList.add('hidden'));
+  // show targeted section
+  const el = document.getElementById(id);
+  if (el) el.classList.remove('hidden');
+  // scroll to top of main
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+/* show home initially */
+showSection('home');
+
+/* --- Quiz checking helpers --- */
+function normalizeAnswer(s){
+  if (!s) return '';
+  // convert to lowercase, remove spaces
+  let t = String(s).trim().toLowerCase();
+  // normalize unicode minus and superscripts
+  t = t.replace(/−/g,'-');
+  t = t.replace(/×/g,'*');
+  // replace common superscript characters
+  t = t.replace(/²/g,'^2').replace(/³/g,'^3');
+  // remove spaces
+  t = t.replace(/\s+/g,'');
+  // remove * for easier matching, but keep caret
+  t = t.replace(/\*/g,'');
+  // convert sqrt(u) or √ to sqrt
+  t = t.replace(/√/g,'sqrt');
+  return t;
+}
+
+function containsAllTokens(normal, tokens){
+  // check that all tokens appear in normal
+  for (const tok of tokens){
+    if (!normal.includes(tok)) return false;
+  }
+  return true;
+}
+
+function gradeQuiz(){
+  const rbox = document.getElementById('quizResults');
+  rbox.classList.remove('hidden');
+  rbox.innerHTML = '<strong>Results:</strong><br><br>';
+  let score = 0;
+  // Q1 expected 3x^2
+  const a1 = normalizeAnswer(document.getElementById('a1').value);
+  const ok1 = a1 === '3x^2' || a1 === '3x^2' || a1 === '3x^2' || a1 === '3x^2' || a1 === '3x^2' || a1 === '3x^2';
+  if (a1 === '3x^2' || a1 === '3x^2') {} // (noop) kept for clarity
+  if (ok1 || a1 === '3x^2' || a1 === '3x^2') {
+    // simplified check: accept variants where it contains 3 and x^2
+  }
+  // Practical check:
+  const okAns1 = a1.includes('3') && (a1.includes('x^2') || a1.includes('x2'));
+  if (okAns1){ rbox.innerHTML += '✔ Q1 correct — 3x²<br>'; score++; }
+  else { rbox.innerHTML += '✖ Q1 incorrect — correct: <b>3x²</b><br>'; }
+
+  // Q2 expected 6x+4
+  const a2 = normalizeAnswer(document.getElementById('a2').value);
+  const okAns2 = a2.includes('6x') && (a2.includes('+4') || a2.includes('4') || a2.includes('plus4'));
+  if (okAns2){ rbox.innerHTML += '✔ Q2 correct — 6x + 4<br>'; score++; }
+  else { rbox.innerHTML += '✖ Q2 incorrect — correct: <b>6x + 4</b><br>'; }
+
+  // Q3 product: expected 9x^2 + 4x (we simplified earlier to 9x^2+4x)
+  const a3 = normalizeAnswer(document.getElementById('a3').value);
+  // check either expanded 9x^2+4x or polynomial form 2x(3x+2)+x^2*3
+  const okAns3 = containsAllTokens(a3, ['9x^2','4x']) || containsAllTokens(a3, ['2x','3x+2']) || containsAllTokens(a3, ['6x^2','3x^2']);
+  if (okAns3){ rbox.innerHTML += '✔ Q3 correct — 9x² + 4x (or equivalent)<br>'; score++; }
+  else { rbox.innerHTML += '✖ Q3 incorrect — correct: <b>9x² + 4x</b> (or equivalently (2x)(3x+2) + x²·3)<br>'; }
+
+  // Q4 quotient: expected (x^2 + 6x -1)/(x+3)^2
+  const a4 = normalizeAnswer(document.getElementById('a4').value);
+  // Accept either unsimplified ((x+3)(2x)-(x^2+1))/(x+3)^2 or simplified (x^2+6x-1)/(x+3)^2
+  const okAns4 = a4.includes('(x+3)') && a4.includes('2x') && a4.includes('(x^2+1)') && a4.includes('^2') || a4.includes('x^2+6x-1');
+  if (okAns4){ rbox.innerHTML += '✔ Q4 correct — ( (x+3)(2x) − (x^2+1) ) / (x+3)^2  ⇒ (x^2 + 6x − 1)/(x+3)^2<br>'; score++; }
+  else { rbox.innerHTML += '✖ Q4 incorrect — correct: <b>((x+3)(2x) − (x^2+1)) / (x+3)^2</b> (which simplifies to (x^2 + 6x − 1)/(x+3)^2)<br>'; }
+
+  // Q5 chain: expected 3(2x^3+4x+3)^2(6x^2+4)
+  const a5 = normalizeAnswer(document.getElementById('a5').value);
+  const okAns5 = containsAllTokens(a5, ['3','(2x^3+4x+3)^2','6x^2+4']) || (a5.includes('3') && a5.includes('6x^2') && a5.includes('2x^3+4x+3'));
+  if (okAns5){ rbox.innerHTML += '✔ Q5 correct — 3(2x³ + 4x + 3)²(6x² + 4)<br>'; score++; }
+  else { rbox.innerHTML += '✖ Q5 incorrect — correct: <b>3(2x³ + 4x + 3)²(6x² + 4)</b><br>'; }
+
+  // Q6 minmax: expected x=0 (max), x=±√2 (mins)
+  const a6 = normalizeAnswer(document.getElementById('a6').value);
+  const okAns6 = (a6.includes('0') && (a6.includes('sqrt2') || a6.includes('√2') || a6.includes('sqrt(2)') || a6.includes('±sqrt2') || (a6.includes('+') && a6.includes('sqrt2'))));
+  if (okAns6){ rbox.innerHTML += '✔ Q6 correct — max at x=0; minima at x=±√2<br>'; score++; }
+  else { rbox.innerHTML += '✖ Q6 incorrect — correct: <b>max at x = 0; minima at x = ±√2</b><br>'; }
+
+  rbox.innerHTML += `<br><strong>Score:</strong> ${score} / 6`;
+  // scroll results into view
+  rbox.scrollIntoView({behavior:'smooth', block:'center'});
+}
+
+function clearQuiz(){
+  document.getElementById('a1').value='';
+  document.getElementById('a2').value='';
+  document.getElementById('a3').value='';
+  document.getElementById('a4').value='';
+  document.getElementById('a5').value='';
+  document.getElementById('a6').value='';
+  const rbox = document.getElementById('quizResults');
+  rbox.classList.add('hidden');
+  rbox.innerHTML = '';
+}
+</script>
+</body>
+</html>
